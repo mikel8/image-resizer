@@ -1,0 +1,15 @@
+{
+  "name": "imageresizer-extension",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:watch": "node scripts/build.mjs --watch"
+  },
+  "devDependencies": {
+    "dotenv": "^16.4.7",
+    "esbuild": "^0.25.0"
+  },
+  "dependencies": {
+    "posthog-js": "^1.234.8"
+  }
+}

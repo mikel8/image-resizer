@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Resizer Extension</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="libs/stripeJS.js"></script>
+</head>
+
+<body>
+
+  <div class="app-container" id="appRoot">
+    <header>
+      <h3>Image Resizer</h3>
+      <div class="header-actions" id="headerActions">
+        <button type="button" id="subscribeButton" class="btn-pro">
+          <span>⚡ Pro Access</span>
+        </button>
+        <button type="button" id="headerRestoreBtn" class="btn-restore-header">Restore purchase</button>
+        <button type="button" id="settingsBtn" class="btn-settings-gear" aria-label="Settings" title="Settings">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path fill="currentColor" d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97 0-.33-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.4-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1 0 .33.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="mode-nav" aria-label="Image operation mode">
+      <button type="button" id="singleImageModeBtn" class="mode-nav-btn is-active">Single Image</button>
+      <button type="button" id="bulkModeBtn" class="mode-nav-btn">Bulk Compress</button>
+    </nav>
+
+    <div id="dropZone" class="drop-zone">
+      <div class="drop-icon">📂</div>
+      <p>Drag & Drop image here</p>
+      <p class="drop-sub">or <span class="browse-link">Browse files</span></p>
+      <input type="file" id="fileInput" accept="image/*" multiple hidden>
+    </div>
+
+    <section id="batchArea" class="controls-area hidden" aria-live="polite">
+      <div class="preview-bar"><strong>Batch Compression</strong><span id="batchCount"></span></div>
+      <div id="batchFiles" class="batch-files"></div>
+      <div class="row"><label for="batchFormatSelect" class="row-label">Format</label>
+        <select id="batchFormatSelect" class="full-select">
+          <option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WEBP</option>
+        </select>
+      </div>
+      <div class="batch-actions"><button id="batchProcessButton" class="btn-primary">Compress batch</button><button id="batchCancelButton" class="btn-secondary" hidden>Cancel</button><button id="batchZipButton" class="btn-secondary" hidden>Download all (ZIP)</button><button id="batchAnotherButton" class="btn-secondary" hidden>Compress Another Batch</button></div>
+      <progress id="batchProgress" value="0" max="1" hidden></progress><p id="batchStatus" class="batch-status"></p>
+    </section>
+
+    <!-- UI State: Image Loaded -->
+    <div id="controlsArea" class="controls-area hidden">
+      <div class="preview-bar">
+        <span id="fileName" class="file-name">image.png</span>
+        <button id="changeImgBtn" class="text-btn">Change</button>
+      </div>
+
+      <div class="dimensions-group">
+        <div class="input-col">
+          <label>Width</label>
+          <input type="number" id="widthInput" placeholder="Width">
+        </div>
+
+        <label class="link-col" title="Lock Aspect Ratio">
+          <input type="checkbox" id="lockRatio" checked>
+          <div class="link-icon">🔗</div>
+        </label>
+
+        <div class="input-col">
+          <label>Height</label>
+          <input type="number" id="heightInput" placeholder="Height">
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="formatSelect" class="row-label">Format</label>
+        <select id="formatSelect" class="full-select">
+          <option value="image/png">PNG</option>
+          <option value="image/jpeg">JPEG</option>
+          <option value="image/webp">WEBP</option>
+        </select>
+      </div>
+
+      <button id="resizeButton" class="btn-primary">Resize & Download</button>
+      <button id="canvasEditorButton" class="btn-secondary">Add text & canvas</button>
+      <a href="#" id="downloadLink" style="display: none;"></a>
+    </div>
+
+    <section id="canvasEditor" class="canvas-editor hidden" aria-label="Text and canvas editor">
+      <div class="canvas-editor-window">
+        <header class="canvas-editor-header"><div><strong>Text & Canvas</strong><span>Image overlay editor</span></div><button id="canvasClose" class="text-btn">Close</button></header>
+        <div class="canvas-editor-workspace">
+          <section class="canvas-stage-panel"><div class="canvas-stage-toolbar"><span>Live preview</span><span>Drag the selected layer to reposition</span></div><div class="canvas-stage"><canvas id="canvasPreview" class="canvas-preview"></canvas></div></section>
+          <aside class="canvas-editor-sidebar">
+            <section class="canvas-sidebar-section"><div class="canvas-section-title"><span>Text layers</span><button id="addTextLayer" class="text-btn">+ Add</button></div><div id="textLayers"></div></section>
+            <section class="canvas-sidebar-section"><div class="canvas-section-title"><span>Canvas</span></div><label>Preset <select id="canvasPreset"><option value="1200x630">Landscape · 1200 × 630</option><option value="1080x1080">Square · 1080 × 1080</option><option value="1080x1350">Portrait · 1080 × 1350</option><option value="1080x1920">Vertical · 1080 × 1920</option><option value="custom">Custom</option></select></label><div class="dimensions-group"><div class="input-col"><label>Width</label><input id="canvasWidth" type="number" min="1"></div><div class="input-col"><label>Height</label><input id="canvasHeight" type="number" min="1"></div></div><label>Background <input id="canvasBackground" type="color" value="#f6f1e8"></label><label>Image position <select id="imagePosition"><option value="center">Center</option><option value="top">Top</option><option value="bottom">Bottom</option><option value="left">Left</option><option value="right">Right</option></select></label><div class="canvas-direction-buttons"><button data-dir="top">Above</button><button data-dir="bottom">Below</button><button data-dir="left">Left</button><button data-dir="right">Right</button></div></section>
+            <section class="canvas-export-section"><button id="canvasExportPng" class="btn-primary">Export PNG</button><button id="canvasExportJpeg" class="btn-secondary">Export JPEG</button></section>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- UI State: Post Resize Options -->
+    <div id="postResizeArea" class="footer-actions hidden">
+      <button class="btn share-btn">
+        <img src="share-icon.png" alt="Share" class="icon"> Invite Friends
+      </button>
+      <a href="https://chromewebstore.google.com/detail/pjfbjgmjonkfdjkgplflnaeojcjeoimn" id="reviewButton"
+        target="_blank" class="btn-secondary">Rate Us</a>
+    </div>
+
+    <!-- Hidden Container for processing -->
+    <div id="resizedImageContainer" style="display:none;"></div>
+
+    <!-- Paywall Modal -->
+    <div id="paywallModal" class="modal-overlay hidden">
+      <div class="modal-content modal-content--paywall">
+        <button type="button" class="modal-close" id="paywallModalClose" aria-label="Close upgrade dialog">&times;</button>
+        <h2 class="modal-title">Go Pro</h2>
+        <p class="modal-text">You’ve used your 3 free image credits — pick a plan or restore Pro to keep compressing.</p>
+        <ul class="feature-list" aria-label="Pro features">
+          <li class="feature-item"><span class="check-icon" aria-hidden="true">✓</span><span>Unlimited single-image resizes and batches up to 100 images</span></li>
+          <li class="feature-item"><span class="check-icon" aria-hidden="true">✓</span><span>Runs locally in your browser</span></li>
+        </ul>
+        <div class="paywall-plans" role="group" aria-label="Choose a plan">
+          <button type="button" class="paywall-plan-btn" data-plan="monthly">
+            <span class="paywall-plan-name">Monthly</span>
+            <div class="paywall-plan-price">$1.99<span class="paywall-plan-period">/mo</span></div>
+          </button>
+          <button type="button" class="paywall-plan-btn is-featured" data-plan="yearly">
+            <span class="paywall-plan-name">Yearly <span class="paywall-plan-badge">Popular</span></span>
+            <div class="paywall-plan-price">$14.99<span class="paywall-plan-period">/yr</span></div>
+          </button>
+          <button type="button" class="paywall-plan-btn" data-plan="lifetime">
+            <span class="paywall-plan-name">Lifetime</span>
+            <div class="paywall-plan-price">$49</div>
+          </button>
+        </div>
+        <div class="paywall-actions">
+          <button type="button" id="restorePurchasePaywall" class="btn-paywall-secondary">Restore purchase</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div id="settingsOverlay" class="modal-overlay hidden">
+      <div class="modal-content modal-content-restore modal--settings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <h2 id="settingsTitle" class="modal-title">Settings</h2>
+        <nav class="settings-list" aria-label="Account and support">
+          <button type="button" id="manageSubscriptionBtn" class="settings-item" hidden>Manage Subscription</button>
+          <button type="button" id="settingsRestoreBtn" class="settings-item">Restore Purchase</button>
+          <button type="button" id="settingsRequestFeatureBtn" class="settings-item">Request Feature</button>
+        </nav>
+        <p id="settingsVersion" class="settings-version"></p>
+        <button type="button" id="settingsCloseBtn" class="btn-paywall-secondary">Close</button>
+      </div>
+    </div>
+
+    <!-- Feature request -->
+    <div id="featureRequestModal" class="modal-overlay hidden" aria-hidden="true">
+      <div class="modal-content modal-content-restore" role="dialog" aria-modal="true" aria-labelledby="featureRequestTitle">
+        <button type="button" class="modal-close" id="featureRequestModalClose" aria-label="Close">&times;</button>
+        <h2 id="featureRequestTitle" class="modal-title">Request Feature</h2>
+        <label class="restore-email-label" for="featureRequestInput">What would you like to see?</label>
+        <textarea id="featureRequestInput" class="feature-request-textarea" rows="4" maxlength="2000" placeholder="Describe your idea…"></textarea>
+        <div id="featureRequestFeedback" class="restore-modal-feedback hidden" role="status"></div>
+        <button type="button" id="featureRequestSubmitBtn" class="btn-primary">Submit</button>
+      </div>
+    </div>
+
+    <!-- Restore purchase (email) modal -->
+    <div id="restoreModal" class="modal-overlay hidden">
+      <div class="modal-content modal-content-restore">
+        <button type="button" class="modal-close" id="restoreModalClose" aria-label="Close">&times;</button>
+        <h2 class="modal-title">Restore purchase</h2>
+        <label class="restore-email-label" for="restoreEmailInput">Enter the email used at checkout</label>
+        <input type="email" id="restoreEmailInput" class="restore-email-input" autocomplete="email" enterkeyhint="done" />
+        <div id="restoreModalFeedback" class="restore-modal-feedback hidden" role="status"></div>
+        <button type="button" id="restoreSubmitBtn" class="btn-primary">Restore</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="lib/extensionInstallStorage.js"></script>
+<script src="lib/analyticsBridge.js"></script>
+  <script src="lib/monetizationAnalytics.js"></script>
+  <script src="web-adapter.js"></script>
+  <script src="popup2.js"></script>
+  <script src="canvas-editor.js"></script>
+</body>
+
+</html>

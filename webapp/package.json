@@ -1,0 +1,8 @@
+{
+  "name": "image-resizer-webapp",
+  "private": true,
+  "scripts": {
+    "serve": "python3 -m http.server 4173",
+    "verify": "node -e \"const fs=require('fs'); for (const f of ['index.html','popup.html','popup2.js','popup.css','canvas-editor.js','web-adapter.js','lib/extensionInstallStorage.js','lib/analyticsBridge.js','lib/monetizationAnalytics.js','libs/stripeJS.js']) if (!fs.existsSync(f)) throw new Error('Missing '+f); console.log('webapp assets OK')\""
+  }
+}

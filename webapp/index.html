@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Resize, convert, and optimize images privately in your browser.">
+  <title>Image Resizer</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; background:#f4f6fb; color:#182033; }
+    body { margin:0; min-width:320px; }
+    .site-header { max-width:1100px; margin:auto; padding:22px 24px 10px; display:flex; justify-content:space-between; align-items:center; }
+    .brand { font-weight:800; font-size:20px; color:#182033; text-decoration:none; }
+    .site-header nav { display:flex; gap:16px; align-items:center; font-size:14px; }
+    .site-header a { color:#526078; text-decoration:none; }
+    .app-shell { width:min(1100px, calc(100% - 32px)); margin:12px auto 48px; }
+    .app-shell > * { max-width:none !important; }
+    .web-note { text-align:center; color:#66738a; font-size:13px; margin:0 0 12px; }
+    @media (max-width:640px) { .site-header nav a:first-child { display:none; } .app-shell { width:calc(100% - 16px); } }
+  </style>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/">Image Resizer</a><nav><a href="https://ebmapps.cc" target="_blank" rel="noreferrer">EBM Apps</a><a href="https://imageresizer.org/extension" target="_blank" rel="noreferrer">Chrome extension</a></nav></header>
+  <p class="web-note">Images are processed locally in your browser.</p>
+  <main class="app-shell">
+    <iframe src="popup.html" title="Image Resizer" style="border:0;width:100%;min-height:820px;background:transparent" onload="this.style.height=Math.max(820,this.contentWindow.document.body.scrollHeight+24)+'px'"></iframe>
+  </main>
+</body>
+</html>
