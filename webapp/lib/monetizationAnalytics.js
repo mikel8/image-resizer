@@ -19,12 +19,10 @@
   const SUPABASE_ANON_KEY =
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhxY2tsZ2h0YWdubGlocmNjeXFvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjcyOTY5OTksImV4cCI6MjA4Mjg3Mjk5OX0.kNawv0_A4_EsHpgWNAojChMh-3x_mUflE94KFINv1X8";
 
-  const PLATFORM =
-    typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.id
-      ? "chrome_extension"
-      : typeof navigator !== "undefined"
-        ? "web"
-        : "unknown";
+  // The adapter provides a compatibility chrome namespace, so feature
+  // detection would misclassify the web bundle as an extension.
+  const PLATFORM = "web";
+  const SURFACE = "github_pages";
 
   function getSupabaseAuthHeaders(extra) {
     const headers = Object.assign({ "Content-Type": "application/json" }, extra || {});
@@ -75,6 +73,7 @@
     var payload = {
       app: APP_NAME,
       platform: PLATFORM,
+      surface: SURFACE,
       timestamp: new Date().toISOString(),
       event: eventName,
       metadata: meta,

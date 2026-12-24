@@ -102,6 +102,8 @@ async function startCheckout(plan, action, email) {
         install_id: installId,
         app_key: ANALYTICS_APP_KEY,
         product: ANALYTICS_PRODUCT,
+        platform: 'web',
+        surface: 'github_pages',
     };
     if (email) checkoutMetadata.email = email;
 
@@ -118,9 +120,9 @@ async function startCheckout(plan, action, email) {
 
 /** Stripe Payment Link URL per plan — create three links in Stripe Dashboard and paste each here. */
 const PAYMENT_LINK_BY_PLAN = {
-    monthly: 'https://buy.stripe.com/3csbKA9cGbZPadO3cc',
-    yearly: 'https://buy.stripe.com/eVq28s2gsfvaeJgeaz3wQ0c',
-    lifetime: 'https://buy.stripe.com/9B6eVe8EQ5UA58GfeD3wQ0d',
+    monthly: 'https://buy.stripe.com/bJe9AUf3e6YEeJgaYn3wQ0J',
+    yearly: 'https://buy.stripe.com/6oU4gA8EQ96MdFc1nN3wQ0K',
+    lifetime: 'https://buy.stripe.com/14AcN6f3efva44C5E33wQ0L',
 };
 
 function showPaywall() {
