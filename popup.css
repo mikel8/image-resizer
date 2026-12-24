@@ -900,6 +900,8 @@ header h3 {
   background: #f9fafb;
   border-color: #d1d5db;
 }
+.settings-web-link { color: #1a63b7; text-decoration: none; }
+.settings-web-link:hover { color: #1557b0; background: #eef6ff; border-color: #b9d2ee; }
 .settings-item[hidden] {
   display: none;
 }
