@@ -25,6 +25,174 @@ body {
   color: var(--text-main);
 }
 
+/* Standalone web presentation. The extension keeps its narrow popup rules; only
+   the web bundle opts into the wider workspace treatment. */
+body.web-app {
+  width: auto;
+  min-width: 0;
+  min-height: 100%;
+  background: linear-gradient(135deg, #f8fbff 0%, #eef3f9 100%);
+}
+
+body.web-app .app-container {
+  width: min(100%, 1080px);
+  min-height: 760px;
+  margin: 0 auto;
+  padding: 34px clamp(22px, 4vw, 56px) 48px;
+  gap: 22px;
+  background: rgba(255, 255, 255, .96);
+  border: 1px solid rgba(215, 224, 236, .9);
+  border-radius: 24px;
+}
+
+body.web-app header { align-items: center; margin-bottom: 0; }
+body.web-app header h3 { font-size: 27px; letter-spacing: -.03em; }
+body.web-app .header-actions { flex-direction: row; align-items: center; gap: 10px; }
+body.web-app .btn-restore-header { padding: 8px 12px; font-size: 12px; border-radius: 9px; }
+body.web-app .btn-pro { padding: 9px 15px; font-size: 13px; border-radius: 10px; }
+body.web-app .btn-settings-gear { width: 36px; height: 36px; border-radius: 10px; }
+body.web-app .mode-nav { gap: 10px; margin: 0; padding: 5px; background: #f1f5fa; border: 1px solid #e3eaf2; border-radius: 14px; }
+body.web-app .mode-nav-btn { min-height: 44px; border: 0; border-radius: 10px; font-weight: 700; color: #526078; }
+body.web-app .mode-nav-btn.is-active { background: #182033; box-shadow: 0 5px 12px rgba(24,32,51,.16); }
+body.web-app .drop-zone { min-height: 250px; display: grid; place-content: center; border-color: #bdd0e8; border-radius: 18px; background: linear-gradient(145deg,#f7fbff,#edf5ff); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); }
+body.web-app .drop-zone:hover, body.web-app .drop-zone.dragover { border-color: var(--primary); background: #e7f1ff; }
+body.web-app .drop-icon { font-size: 46px; }
+body.web-app .drop-zone p { font-size: 16px; }
+body.web-app .drop-sub { font-size: 13px !important; }
+body.web-app .controls-area, body.web-app .footer-actions { border: 1px solid #e3eaf2; border-radius: 16px; box-shadow: 0 12px 28px rgba(31,48,78,.08); }
+body.web-app .controls-area { padding: 22px; }
+body.web-app .btn-primary, body.web-app .btn-secondary { min-height: 44px; border-radius: 10px; font-weight: 700; }
+body.web-app #canvasEditorButton { width: 100%; margin-top: 10px; }
+body.web-app .canvas-editor { position: fixed; inset: 0; z-index: 20; overflow: auto; padding: 24px; background: rgba(24,32,51,.34); backdrop-filter: blur(5px); }
+body.web-app .canvas-editor-window { width: min(1120px, 100%); max-height: calc(100vh - 48px); margin: 0 auto; overflow: auto; border-radius: 20px; box-shadow: 0 28px 80px rgba(15,23,42,.28); }
+
+@media (max-width: 700px) {
+  body.web-app .app-container { min-height: 100vh; padding: 22px 16px 34px; border: 0; border-radius: 0; }
+  body.web-app header { align-items: flex-start; }
+  body.web-app header h3 { font-size: 23px; }
+  body.web-app .header-actions { flex-wrap: wrap; justify-content: flex-end; max-width: 190px; }
+  body.web-app .drop-zone { min-height: 210px; }
+  body.web-app .canvas-editor { padding: 0; }
+  body.web-app .canvas-editor-window { max-height: 100vh; border-radius: 0; }
+}
+
+/* Web workspace polish. These rules are scoped to the web bundle's body class
+   so the Chrome extension popup keeps its existing presentation. */
+body.web-app {
+  background: transparent;
+  color: #172033;
+}
+
+body.web-app .app-container {
+  width: min(100%, 1180px);
+  min-height: 820px;
+  padding: clamp(26px, 4vw, 48px) clamp(22px, 5vw, 64px) 56px;
+  gap: 24px;
+  background: rgba(255, 255, 255, .985);
+  border: 1px solid rgba(211, 223, 237, .95);
+  border-radius: 28px;
+  box-shadow: 0 18px 55px rgba(34, 58, 88, .10);
+}
+
+body.web-app header {
+  padding-bottom: 22px;
+  border-bottom: 1px solid #edf1f6;
+}
+
+body.web-app header h3 {
+  color: #16243a;
+  font-size: clamp(25px, 3vw, 31px);
+  font-weight: 800;
+}
+
+body.web-app header h3::before {
+  content: '✦';
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-right: 10px;
+  border-radius: 10px;
+  background: #e8f1ff;
+  color: #1a73e8;
+  font-size: 17px;
+  vertical-align: 3px;
+}
+
+body.web-app .header-actions { gap: 8px; }
+body.web-app .btn-pro { padding: 11px 18px; border-radius: 11px; font-size: 13px; box-shadow: 0 7px 15px rgba(26,115,232,.20); }
+body.web-app .btn-restore-header { padding: 10px 12px; border-color: #dbe4ef; border-radius: 10px; font-size: 12px; }
+body.web-app .btn-settings-gear { width: 38px; height: 38px; border: 1px solid #dbe4ef; background: #fff; }
+
+body.web-app .mode-nav {
+  align-self: center;
+  width: min(100%, 520px);
+  margin: 0 auto;
+  padding: 5px;
+  gap: 5px;
+  border: 1px solid #dbe5f0;
+  border-radius: 14px;
+  background: #f1f5f9;
+}
+
+body.web-app .mode-nav-btn { min-height: 46px; border: 0; border-radius: 10px; color: #5b6b82; font-weight: 750; }
+body.web-app .mode-nav-btn.is-active { background: #17243a; color: #fff; box-shadow: 0 7px 16px rgba(23,36,58,.18); }
+
+body.web-app .drop-zone {
+  min-height: 310px;
+  display: grid;
+  place-content: center;
+  border: 2px dashed #b9cde3;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #f8fbff 0%, #edf5ff 100%);
+  box-shadow: inset 0 0 0 7px rgba(255,255,255,.54);
+}
+
+body.web-app .drop-zone:hover,
+body.web-app .drop-zone.dragover { border-color: #1a73e8; background: #e8f2ff; transform: translateY(-1px); }
+body.web-app .drop-icon { margin-bottom: 12px; font-size: 54px; filter: drop-shadow(0 7px 10px rgba(26,115,232,.12)); }
+body.web-app .drop-zone p { color: #263952; font-size: 18px; font-weight: 650; }
+body.web-app .drop-zone .drop-sub { margin-top: 10px; color: #718198; font-size: 14px !important; font-weight: 400; }
+
+body.web-app .web-guidance {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: -8px;
+  padding: 13px 16px;
+  border: 1px solid #e3eaf2;
+  border-radius: 13px;
+  background: #fbfdff;
+  color: #6b7b91;
+  font-size: 12px;
+}
+
+body.web-app .privacy-note { color: #58708c; }
+body.web-app .feature-strip { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+body.web-app .feature-strip strong { color: #263952; }
+body.web-app .feature-strip i { color: #b3c0cf; font-style: normal; }
+
+body.web-app .controls-area,
+body.web-app .footer-actions { border: 1px solid #dfe8f1; border-radius: 18px; box-shadow: 0 14px 32px rgba(34,58,88,.08); }
+body.web-app .controls-area { padding: clamp(20px, 3vw, 30px); }
+body.web-app .btn-primary, body.web-app .btn-secondary { min-height: 46px; border-radius: 11px; font-weight: 750; }
+body.web-app #resizeButton { box-shadow: 0 8px 16px rgba(26,115,232,.18); }
+body.web-app #canvasEditorButton { width: 100%; margin-top: 11px; border: 1px solid #b9d2ee; background: #f5f9ff; color: #1a63b7; }
+body.web-app #canvasEditorButton:hover { background: #e8f2ff; }
+
+@media (max-width: 700px) {
+  body.web-app .app-container { min-height: 100vh; padding: 22px 16px 34px; border: 0; border-radius: 0; box-shadow: none; }
+  body.web-app header { align-items: center; padding-bottom: 18px; }
+  body.web-app header h3 { font-size: 23px; }
+  body.web-app header h3::before { width: 29px; height: 29px; margin-right: 7px; font-size: 14px; }
+  body.web-app .header-actions { max-width: 205px; flex-wrap: wrap; justify-content: flex-end; }
+  body.web-app .drop-zone { min-height: 235px; }
+  body.web-app .drop-zone p { font-size: 16px; }
+  body.web-app .web-guidance { align-items: flex-start; flex-direction: column; }
+  body.web-app .feature-strip { flex-wrap: wrap; white-space: normal; }
+}
+
 .mode-nav { display:flex; gap:8px; margin:10px 0 12px; }
 .mode-nav-btn { flex:1; border:1px solid var(--border, #ddd); border-radius:8px; padding:8px 10px; background:#fff; color:var(--text, #222); cursor:pointer; font:inherit; }
 .mode-nav-btn.is-active { background:#111827; color:#fff; border-color:#111827; }

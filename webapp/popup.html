@@ -9,7 +9,7 @@
   <script src="libs/stripeJS.js"></script>
 </head>
 
-<body>
+<body class="web-app">
 
   <div class="app-container" id="appRoot">
     <header>
@@ -34,9 +34,13 @@
 
     <div id="dropZone" class="drop-zone">
       <div class="drop-icon">📂</div>
-      <p>Drag & Drop image here</p>
+      <p>Drop an image here or choose a file to get started.</p>
       <p class="drop-sub">or <span class="browse-link">Browse files</span></p>
       <input type="file" id="fileInput" accept="image/*" multiple hidden>
+    </div>
+    <div class="web-guidance" aria-label="Image processing information">
+      <span class="privacy-note">🔒 Your images are processed locally and never uploaded.</span>
+      <span class="feature-strip"><strong>What you can do</strong><span>Resize</span><i>·</i><span>Compress</span><i>·</i><span>Convert</span><i>·</i><span>Add text</span></span>
     </div>
 
     <section id="batchArea" class="controls-area hidden" aria-live="polite">
