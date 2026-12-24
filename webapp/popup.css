@@ -76,6 +76,96 @@ body.web-app .canvas-editor-window { width: min(1120px, 100%); max-height: calc(
   body.web-app .canvas-editor-window { max-height: 100vh; border-radius: 0; }
 }
 
+/* Final web-only layout contract. Kept at the end so popup defaults cannot
+   reintroduce the extension's narrow geometry. */
+html[data-web-app="true"],
+body.web-app[data-web-app="true"] {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+
+body.web-app[data-web-app="true"] .app-container {
+  display: flex;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(26px, 4vw, 48px) clamp(22px, 5vw, 64px) 56px;
+}
+
+body.web-app[data-web-app="true"] header {
+  width: 100%;
+  flex-direction: row;
+  align-items: center;
+}
+
+body.web-app[data-web-app="true"] .header-actions {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+  max-width: none;
+}
+
+body.web-app[data-web-app="true"] .mode-nav,
+body.web-app[data-web-app="true"] .drop-zone,
+body.web-app[data-web-app="true"] .web-guidance,
+body.web-app[data-web-app="true"] .controls-area,
+body.web-app[data-web-app="true"] .footer-actions {
+  width: 100%;
+  max-width: none;
+}
+
+body.web-app[data-web-app="true"] .mode-nav {
+  align-self: center;
+  width: min(100%, 620px);
+}
+
+body.web-app[data-web-app="true"] .drop-zone {
+  align-self: center;
+  min-height: 330px;
+}
+
+body.web-app[data-web-app="true"] .web-guidance {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+body.web-app[data-web-app="true"] .privacy-note {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+body.web-app[data-web-app="true"] .feature-strip {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+body.web-app[data-web-app="true"] .loaded-workspace {
+  width: 100%;
+  max-width: none;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, .82fr);
+}
+
+body.web-app[data-web-app="true"] .resize-controls {
+  width: min(100%, 500px);
+  justify-self: center;
+}
+
+@media (max-width: 700px) {
+  body.web-app[data-web-app="true"] .app-container { padding: 22px 16px 34px; }
+  body.web-app[data-web-app="true"] header { align-items: flex-start; }
+  body.web-app[data-web-app="true"] .header-actions { flex-wrap: wrap; justify-content: flex-end; }
+  body.web-app[data-web-app="true"] .web-guidance { align-items: flex-start; flex-direction: column; }
+  body.web-app[data-web-app="true"] .privacy-note,
+  body.web-app[data-web-app="true"] .feature-strip { white-space: normal; text-align: left; }
+  body.web-app[data-web-app="true"] .loaded-workspace { grid-template-columns: 1fr; }
+}
+
 /* Web workspace polish. These rules are scoped to the web bundle's body class
    so the Chrome extension popup keeps its existing presentation. */
 body.web-app {
@@ -1177,3 +1267,31 @@ header h3 {
 .canvas-export-section { display:flex; gap:6px; flex-wrap:wrap; }
 .canvas-export-section button { flex:1; min-width:120px; }
 @media (max-width: 760px) { .canvas-editor { padding:8px; } .canvas-editor-workspace { grid-template-columns:1fr; overflow:auto; } .canvas-stage-panel { min-height:360px; } .canvas-editor-sidebar { border-left:0; border-top:1px solid #34445a; overflow:visible; } .canvas-editor-window { height:100%; } .canvas-stage-toolbar { flex-direction:column; gap:4px; } }
+
+/* Web root overrides must remain last: extension popup defaults above are
+   intentionally narrow and must never win inside the standalone app. */
+html[data-web-app="true"], body.web-app[data-web-app="true"] { width:100%; min-width:0; max-width:none; }
+body.web-app[data-web-app="true"] .app-container { display:flex; width:100%; max-width:none; min-width:0; margin:0; }
+body.web-app[data-web-app="true"] header { width:100%; flex-direction:row; align-items:center; }
+body.web-app[data-web-app="true"] .header-actions { flex-direction:row; align-items:center; flex-wrap:nowrap; max-width:none; }
+body.web-app[data-web-app="true"] .mode-nav,
+body.web-app[data-web-app="true"] .drop-zone,
+body.web-app[data-web-app="true"] .web-guidance,
+body.web-app[data-web-app="true"] .controls-area,
+body.web-app[data-web-app="true"] .footer-actions { width:100%; max-width:none; }
+body.web-app[data-web-app="true"] .mode-nav { align-self:center; width:min(100%,620px); }
+body.web-app[data-web-app="true"] .drop-zone { align-self:center; min-height:330px; }
+body.web-app[data-web-app="true"] .web-guidance { display:flex; flex-direction:row; flex-wrap:nowrap; align-items:center; }
+body.web-app[data-web-app="true"] .privacy-note { flex:0 0 auto; white-space:nowrap; }
+body.web-app[data-web-app="true"] .feature-strip { flex:1 1 auto; min-width:0; text-align:right; white-space:nowrap; }
+body.web-app[data-web-app="true"] .loaded-workspace { width:100%; max-width:none; grid-template-columns:minmax(0,1fr) minmax(360px,.82fr); }
+body.web-app[data-web-app="true"] .resize-controls { width:min(100%,500px); justify-self:center; }
+@media (max-width:700px) {
+  body.web-app[data-web-app="true"] .app-container { padding:22px 16px 34px; }
+  body.web-app[data-web-app="true"] header { align-items:flex-start; }
+  body.web-app[data-web-app="true"] .header-actions { flex-wrap:wrap; justify-content:flex-end; }
+  body.web-app[data-web-app="true"] .web-guidance { align-items:flex-start; flex-direction:column; }
+  body.web-app[data-web-app="true"] .privacy-note,
+  body.web-app[data-web-app="true"] .feature-strip { white-space:normal; text-align:left; }
+  body.web-app[data-web-app="true"] .loaded-workspace { grid-template-columns:1fr; }
+}
