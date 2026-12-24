@@ -40,7 +40,7 @@
     </div>
     <div class="web-guidance" aria-label="Image processing information">
       <span class="privacy-note">🔒 Your images are processed locally and never uploaded.</span>
-      <span class="feature-strip"><strong>What you can do</strong><span>Resize</span><i>·</i><span>Compress</span><i>·</i><span>Convert</span><i>·</i><span>Add text</span></span>
+      <span class="feature-strip" aria-label="What you can do">Resize · Compress · Convert · Add text</span>
     </div>
 
     <section id="batchArea" class="controls-area hidden" aria-live="polite">
@@ -57,40 +57,48 @@
 
     <!-- UI State: Image Loaded -->
     <div id="controlsArea" class="controls-area hidden">
-      <div class="preview-bar">
-        <span id="fileName" class="file-name">image.png</span>
-        <button id="changeImgBtn" class="text-btn">Change</button>
-      </div>
+      <div class="loaded-workspace">
+        <section class="web-preview-card" aria-label="Image preview">
+          <div class="web-preview-frame"><img id="previewImg" alt="Selected image preview"></div>
+          <div class="web-preview-caption"><strong id="previewMeta">Original image</strong><span>Processed locally in your browser</span></div>
+        </section>
+        <section class="resize-controls">
+          <div class="preview-bar">
+            <span id="fileName" class="file-name">image.png</span>
+            <button id="changeImgBtn" class="text-btn">Change</button>
+          </div>
 
-      <div class="dimensions-group">
-        <div class="input-col">
-          <label>Width</label>
-          <input type="number" id="widthInput" placeholder="Width">
+          <div class="dimensions-group">
+            <div class="input-col">
+              <label>Width</label>
+              <input type="number" id="widthInput" placeholder="Width">
+            </div>
+
+            <label class="link-col" title="Lock Aspect Ratio">
+              <input type="checkbox" id="lockRatio" checked>
+              <div class="link-icon">🔗</div>
+            </label>
+
+            <div class="input-col">
+              <label>Height</label>
+              <input type="number" id="heightInput" placeholder="Height">
+            </div>
         </div>
 
-        <label class="link-col" title="Lock Aspect Ratio">
-          <input type="checkbox" id="lockRatio" checked>
-          <div class="link-icon">🔗</div>
-        </label>
+          <div class="row">
+            <label for="formatSelect" class="row-label">Format</label>
+            <select id="formatSelect" class="full-select">
+              <option value="image/png">PNG</option>
+              <option value="image/jpeg">JPEG</option>
+              <option value="image/webp">WEBP</option>
+            </select>
+          </div>
 
-        <div class="input-col">
-          <label>Height</label>
-          <input type="number" id="heightInput" placeholder="Height">
-        </div>
+          <button id="resizeButton" class="btn-primary">Resize & Download</button>
+          <button id="canvasEditorButton" class="btn-secondary">Add text & canvas</button>
+          <a href="#" id="downloadLink" style="display: none;"></a>
+        </section>
       </div>
-
-      <div class="row">
-        <label for="formatSelect" class="row-label">Format</label>
-        <select id="formatSelect" class="full-select">
-          <option value="image/png">PNG</option>
-          <option value="image/jpeg">JPEG</option>
-          <option value="image/webp">WEBP</option>
-        </select>
-      </div>
-
-      <button id="resizeButton" class="btn-primary">Resize & Download</button>
-      <button id="canvasEditorButton" class="btn-secondary">Add text & canvas</button>
-      <a href="#" id="downloadLink" style="display: none;"></a>
     </div>
 
     <section id="canvasEditor" class="canvas-editor hidden" aria-label="Text and canvas editor">
